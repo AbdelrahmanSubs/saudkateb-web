@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { getPostBySlug } from "@/lib/data/posts";
+import { resolveMediaUrl } from "@/lib/media";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -58,7 +59,9 @@ export async function GET(
   ]);
 
   const title = post?.title ?? "مقالات د. سعود كاتب";
-  const logoDataUri = await loadLogoDataUri(post?.sourceLogo ?? null);
+  const logoDataUri = await loadLogoDataUri(
+    post?.sourceLogo ? resolveMediaUrl(post.sourceLogo) : null,
+  );
   const bgDataUri = toDataUri(bgBuffer, "image/png");
   const fontSize = titleFontSize(title);
 

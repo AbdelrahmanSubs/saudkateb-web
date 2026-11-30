@@ -1,4 +1,5 @@
 import { apiGet } from "@/lib/api-client";
+import { resolveMediaUrl } from "@/lib/media";
 
 export type NewsletterDTO = {
   name: string;
@@ -10,5 +11,8 @@ export async function getNewsletters(): Promise<NewsletterDTO[]> {
   const { newsletters } = await apiGet<{ newsletters: NewsletterDTO[] }>(
     "/api/newsletters",
   );
-  return newsletters;
+  return newsletters.map((n) => ({
+    ...n,
+    logo: n.logo ? resolveMediaUrl(n.logo) : null,
+  }));
 }

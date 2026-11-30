@@ -1,5 +1,6 @@
 import { apiGet } from "@/lib/api-client";
 import { siteConfig } from "@/lib/site-config";
+import { resolveMediaUrl } from "@/lib/media";
 
 const FALLBACK = {
   name: "د. سعود كاتب",
@@ -36,7 +37,7 @@ export async function getAuthorProfile() {
     title: row?.title ?? FALLBACK.title,
     bio: row?.bio ?? FALLBACK.bio,
     longBio: row?.longBio ?? FALLBACK.longBio,
-    avatar: row?.avatar ?? FALLBACK.avatar,
+    avatar: resolveMediaUrl(row?.avatar) || FALLBACK.avatar,
     website: row?.website ?? FALLBACK.website,
     ...siteConfig,
   };

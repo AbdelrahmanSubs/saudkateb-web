@@ -17,6 +17,10 @@ const nextConfig: NextConfig = {
         hostname: "saudkateb.com",
       },
       {
+        protocol: "https",
+        hostname: "api.saudkateb.com",
+      },
+      {
         protocol: "http",
         hostname: "localhost",
         port: "4000",

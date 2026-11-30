@@ -2,6 +2,7 @@
 
 import { useRef, useState, useTransition } from "react";
 import { uploadImage } from "@/lib/actions/uploads";
+import { resolveMediaUrl } from "@/lib/media";
 
 export default function ImageUploadField({
   name,
@@ -73,7 +74,7 @@ export default function ImageUploadField({
       {url && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={url}
+          src={resolveMediaUrl(url)}
           alt=""
           className="mt-3 h-32 w-auto rounded-lg border border-border object-cover"
         />
