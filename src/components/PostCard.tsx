@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { PostListItemDTO } from "@/lib/data/posts";
+import { getPostCoverUrl, type PostListItemDTO } from "@/lib/data/posts";
 
 export default function PostCard({ post }: { post: PostListItemDTO }) {
   return (
@@ -8,9 +8,9 @@ export default function PostCard({ post }: { post: PostListItemDTO }) {
       href={`/blog/${post.slug}`}
       className="group block overflow-hidden rounded-2xl border border-border bg-surface transition-shadow hover:shadow-lg"
     >
-      <div className="relative aspect-[4/3] overflow-hidden">
+      <div className="relative aspect-video overflow-hidden">
         <Image
-          src={post.cover}
+          src={getPostCoverUrl(post)}
           alt={post.title}
           fill
           sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 90vw"

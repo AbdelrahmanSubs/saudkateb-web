@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getAuthorProfile } from "@/lib/data/author";
-import { getLatestPosts } from "@/lib/data/posts";
+import { getLatestPosts, getPostCoverUrl } from "@/lib/data/posts";
 import { getCategories } from "@/lib/data/categories";
 
 type BlogSidebarProps = {
@@ -50,7 +50,7 @@ export default async function BlogSidebar({ currentSlug }: BlogSidebarProps) {
             >
               <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg">
                 <Image
-                  src={post.cover}
+                  src={getPostCoverUrl(post)}
                   alt={post.title}
                   fill
                   sizes="64px"

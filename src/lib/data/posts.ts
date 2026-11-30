@@ -10,9 +10,15 @@ export type PostDTO = {
   cover: string;
   content: string;
   source: string | null;
+  sourceLogo: string | null;
 };
 
 export type PostListItemDTO = Omit<PostDTO, "content">;
+
+/** Generated cover image (template + post title + newsletter's circular logo). */
+export function getPostCoverUrl(post: { slug: string }): string {
+  return `/covers/${encodeURIComponent(post.slug)}`;
+}
 
 export async function getAllPosts(): Promise<PostListItemDTO[]> {
   const { posts } = await apiGet<{ posts: PostListItemDTO[] }>(

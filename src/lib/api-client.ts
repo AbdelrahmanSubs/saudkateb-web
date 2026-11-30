@@ -12,24 +12,61 @@ export class ApiError extends Error {
   }
 }
 
+// Shared hosting can briefly reject requests under the burst of concurrent
+// fetches Next.js fires during static generation (build-time), even though
+// the API is otherwise healthy. Retry transient server errors with backoff
+// instead of failing the whole build on one blip.
+const RETRYABLE_STATUSES = new Set([502, 503, 504]);
+const MAX_RETRIES = 4;
+const RETRY_BASE_DELAY_MS = 500;
+
+function sleep(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 async function request<T>(
   path: string,
   options: RequestInit = {},
 ): Promise<T> {
-  const res = await fetch(`${API_BASE_URL}${path}`, {
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...options.headers,
-    },
-  });
+  let lastError: unknown;
 
-  if (!res.ok) {
-    const body = await res.json().catch(() => ({}));
-    throw new ApiError(res.status, body?.error ?? `API error ${res.status}`);
+  for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+    try {
+      const res = await fetch(`${API_BASE_URL}${path}`, {
+        ...options,
+        headers: {
+          "Content-Type": "application/json",
+          ...options.headers,
+        },
+      });
+
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        const error = new ApiError(
+          res.status,
+          body?.error ?? `API error ${res.status}`,
+        );
+        if (RETRYABLE_STATUSES.has(res.status) && attempt < MAX_RETRIES) {
+          lastError = error;
+          await sleep(RETRY_BASE_DELAY_MS * 2 ** attempt);
+          continue;
+        }
+        throw error;
+      }
+
+      return res.json() as Promise<T>;
+    } catch (err) {
+      const isNetworkError = !(err instanceof ApiError);
+      if (isNetworkError && attempt < MAX_RETRIES) {
+        lastError = err;
+        await sleep(RETRY_BASE_DELAY_MS * 2 ** attempt);
+        continue;
+      }
+      throw err;
+    }
   }
 
-  return res.json() as Promise<T>;
+  throw lastError;
 }
 
 /** Public, unauthenticated reads — cacheable/revalidatable, enables static generation. */

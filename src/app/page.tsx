@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getAuthorProfile } from "@/lib/data/author";
-import { getFeaturedPosts } from "@/lib/data/posts";
+import { getFeaturedPosts, getPostCoverUrl } from "@/lib/data/posts";
 import { getBooks } from "@/lib/data/books";
 import { getVideos } from "@/lib/data/videos";
 import NewslettersRow from "@/components/NewslettersRow";
@@ -92,9 +92,9 @@ export default async function Home() {
               href={`/blog/${post.slug}`}
               className="group block"
             >
-              <div className="relative mb-4 aspect-[4/3] overflow-hidden rounded-xl">
+              <div className="relative mb-4 aspect-video overflow-hidden rounded-xl">
                 <Image
-                  src={post.cover}
+                  src={getPostCoverUrl(post)}
                   alt={post.title}
                   fill
                   sizes="(min-width: 768px) 30vw, 90vw"
