@@ -39,7 +39,7 @@ export default async function Home() {
               إعلامي كاتب دوبلوماسي سعودي
             </p>
             <h1 className="font-serif-heading text-4xl leading-tight md:text-6xl">
-              كلمات تبقى، وقصص تستحق أن تُروى
+              د. سعود كاتب كاتب ومحلل سعودي
             </h1>
             <p className="mt-6 max-w-md text-lg text-muted">{author.bio}</p>
             <div className="mt-8 flex flex-wrap gap-4">
