@@ -33,7 +33,7 @@ export default function PostCard({ post }: { post: PostListItemDTO }) {
         {post.title}
       </h2>
       <p className="mt-2 text-sm text-muted">{post.excerpt}</p>
-      <div className="mt-5 flex items-center justify-between text-xs text-muted">
+      <div className="mt-5 text-xs text-muted">
         <time>
           {new Date(post.date).toLocaleDateString("ar-SA-u-ca-gregory", {
             year: "numeric",
@@ -41,7 +41,6 @@ export default function PostCard({ post }: { post: PostListItemDTO }) {
             day: "numeric",
           })}
         </time>
-        <span>{post.readTime}</span>
       </div>
     </Link>
   );
