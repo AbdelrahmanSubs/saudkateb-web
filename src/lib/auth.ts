@@ -38,11 +38,11 @@ export async function requireAdmin(): Promise<string> {
   return token;
 }
 
-/** Call at the top of server actions that mutate data. Throws if not logged in. */
+/** Call at the top of server actions that mutate data. Redirects to login if not logged in. */
 export async function requireAdminAction(): Promise<string> {
   const token = await getAdminToken();
   if (!token) {
-    throw new Error("غير مصرح لك بتنفيذ هذا الإجراء");
+    redirect("/admin/login");
   }
   return token;
 }
