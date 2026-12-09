@@ -36,10 +36,10 @@ export default async function Home() {
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28">
           <div>
             <p className="mb-4 text-sm tracking-wide text-accent">
-              إعلامي كاتب دوبلوماسي سعودي
+              إعلامي . كاتب . دوبلوماسي سعودي
             </p>
             <h1 className="font-serif-heading text-4xl leading-tight md:text-6xl">
-              د. سعود كاتب كاتب ومحلل سعودي
+              د. سعود كاتب ،كاتب ومحلل سعودي
             </h1>
             <p className="mt-6 max-w-md text-lg text-muted">{author.bio}</p>
             <div className="mt-8 flex flex-wrap gap-4">
