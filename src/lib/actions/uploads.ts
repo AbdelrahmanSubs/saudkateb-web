@@ -20,17 +20,23 @@ export async function uploadImage(
   const forwardData = new FormData();
   forwardData.append("file", file, file.name);
 
-  const res = await fetch(`${API_BASE_URL}/api/admin/upload`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${token}` },
-    body: forwardData,
-  });
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/admin/upload`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}` },
+      body: forwardData,
+    });
 
-  const body = await res.json().catch(() => ({}));
+    const body = await res.json().catch(() => ({}));
 
-  if (!res.ok) {
-    return { error: body?.error ?? "فشل رفع الصورة" };
+    if (!res.ok) {
+      return { error: body?.error ?? "فشل رفع الصورة" };
+    }
+
+    return { url: body.url as string };
+  } catch {
+    return {
+      error: "تعذر الاتصال بالخادم. تأكد من أن الخادم يعمل وحاول مرة أخرى.",
+    };
   }
-
-  return { url: body.url as string };
 }
