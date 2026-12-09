@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getAuthorProfile } from "@/lib/data/author";
-import { getFeaturedPosts, getPostCoverUrl } from "@/lib/data/posts";
+import { getFeaturedPosts } from "@/lib/data/posts";
 import { getBooks } from "@/lib/data/books";
 import { getVideos } from "@/lib/data/videos";
 import NewslettersRow from "@/components/NewslettersRow";
@@ -94,7 +94,7 @@ export default async function Home() {
             >
               <div className="relative mb-4 aspect-video overflow-hidden rounded-xl">
                 <Image
-                  src={getPostCoverUrl(post)}
+                  src={post.cover}
                   alt={post.title}
                   fill
                   sizes="(min-width: 768px) 30vw, 90vw"

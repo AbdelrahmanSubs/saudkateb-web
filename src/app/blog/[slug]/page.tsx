@@ -5,7 +5,6 @@ import { getAuthorProfile } from "@/lib/data/author";
 import {
   getAllPostSlugs,
   getPostBySlug,
-  getPostCoverUrl,
   getRelatedPosts,
 } from "@/lib/data/posts";
 import BlogSidebar from "@/components/BlogSidebar";
@@ -32,7 +31,7 @@ export async function generateMetadata({
     title: post.title,
     description: post.excerpt || post.title,
     path: `/blog/${post.slug}`,
-    image: getPostCoverUrl(post),
+    image: post.cover,
     type: "article",
   });
 }
@@ -63,7 +62,7 @@ export default async function BlogPostPage({
         "@type": "BlogPosting",
         headline: post.title,
         description: post.excerpt,
-        image: [getPostCoverUrl(post)],
+        image: [post.cover],
         datePublished: post.date,
         dateModified: post.date,
         author: {
@@ -155,7 +154,7 @@ export default async function BlogPostPage({
 
           <div className="relative mb-10 aspect-[16/9] overflow-hidden rounded-2xl">
             <Image
-              src={getPostCoverUrl(post)}
+              src={post.cover}
               alt={post.title}
               fill
               sizes="(min-width: 1024px) 60vw, 90vw"

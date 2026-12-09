@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getPostCoverUrl, type PostListItemDTO } from "@/lib/data/posts";
+import type { PostListItemDTO } from "@/lib/data/posts";
 
 export default function PostCard({ post }: { post: PostListItemDTO }) {
   return (
@@ -10,7 +10,7 @@ export default function PostCard({ post }: { post: PostListItemDTO }) {
     >
       <div className="relative aspect-video overflow-hidden">
         <Image
-          src={getPostCoverUrl(post)}
+          src={post.cover}
           alt={post.title}
           fill
           sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 90vw"
