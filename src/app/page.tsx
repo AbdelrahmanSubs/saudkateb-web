@@ -6,6 +6,7 @@ import { getFeaturedPosts } from "@/lib/data/posts";
 import { getBooks } from "@/lib/data/books";
 import { getVideos } from "@/lib/data/videos";
 import NewslettersRow from "@/components/NewslettersRow";
+import SocialLinks from "@/components/SocialLinks";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -35,7 +36,7 @@ export default async function Home() {
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28">
           <div>
             <p className="mb-4 text-sm tracking-wide text-accent">
-              كاتب · إعلامي · صانع محتوى
+              إعلامي كاتب دوبلوماسي سعودي
             </p>
             <h1 className="font-serif-heading text-4xl leading-tight md:text-6xl">
               كلمات تبقى، وقصص تستحق أن تُروى
@@ -55,6 +56,7 @@ export default async function Home() {
                 شاهد الفيديوهات
               </Link>
             </div>
+            <SocialLinks className="mt-8 flex flex-wrap gap-3" />
           </div>
 
           <div className="relative aspect-[4/5] overflow-hidden rounded-2xl shadow-xl">
@@ -90,22 +92,20 @@ export default async function Home() {
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="group block"
+              className="group block rounded-2xl border border-border bg-surface p-6 transition-shadow hover:shadow-lg"
             >
-              <div className="relative mb-4 aspect-video overflow-hidden rounded-xl">
-                <Image
-                  src={post.cover}
-                  alt={post.title}
-                  fill
-                  sizes="(min-width: 768px) 30vw, 90vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
               <p className="text-xs text-accent">{post.category ?? "عام"}</p>
-              <h3 className="mt-2 font-serif-heading text-xl leading-snug group-hover:text-accent">
+              <h3 className="mt-3 font-serif-heading text-xl leading-snug group-hover:text-accent">
                 {post.title}
               </h3>
               <p className="mt-2 text-sm text-muted">{post.excerpt}</p>
+              <time className="mt-4 block text-xs text-muted">
+                {new Date(post.date).toLocaleDateString("ar-SA-u-ca-gregory", {
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                })}
+              </time>
             </Link>
           ))}
         </div>

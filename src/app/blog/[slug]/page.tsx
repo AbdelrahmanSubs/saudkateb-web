@@ -10,8 +10,8 @@ import {
 import BlogSidebar from "@/components/BlogSidebar";
 import ShareButtons from "@/components/ShareButtons";
 import PostCard from "@/components/PostCard";
+import Breadcrumb from "@/components/Breadcrumb";
 import { buildPageMetadata } from "@/lib/seo";
-import { SITE_URL } from "@/lib/site-config";
 
 export async function generateStaticParams() {
   const slugs = await getAllPostSlugs();
@@ -79,24 +79,6 @@ export default async function BlogPostPage({
           "@id": shareUrl,
         },
       },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "الرئيسية", item: SITE_URL },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "المدونة",
-            item: `${SITE_URL}/blog`,
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: post.title,
-            item: shareUrl,
-          },
-        ],
-      },
     ],
   };
 
@@ -107,17 +89,9 @@ export default async function BlogPostPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <nav className="mb-8 text-sm text-muted">
-        <Link href="/" className="hover:text-accent">
-          الرئيسية
-        </Link>
-        <span className="mx-2">/</span>
-        <Link href="/blog" className="hover:text-accent">
-          المدونة
-        </Link>
-        <span className="mx-2">/</span>
-        <span className="text-foreground">{post.title}</span>
-      </nav>
+      <Breadcrumb
+        items={[{ label: "المدونة", href: "/blog" }, { label: post.title }]}
+      />
 
       <div className="grid gap-12 lg:grid-cols-[2fr_1fr]">
         <article>
@@ -151,17 +125,6 @@ export default async function BlogPostPage({
               </div>
             </div>
           </header>
-
-          <div className="relative mb-10 aspect-[16/9] overflow-hidden rounded-2xl">
-            <Image
-              src={post.cover}
-              alt={post.title}
-              fill
-              sizes="(min-width: 1024px) 60vw, 90vw"
-              className="object-cover"
-              priority
-            />
-          </div>
 
           <div
             className="prose-content space-y-6 text-lg leading-loose text-foreground [&_a]:text-accent [&_a]:underline [&_p]:mb-2"

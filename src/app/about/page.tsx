@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getAuthorProfile } from "@/lib/data/author";
+import Breadcrumb from "@/components/Breadcrumb";
+import SocialLinks from "@/components/SocialLinks";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -19,6 +21,7 @@ export default async function AboutPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-6 py-16">
+      <Breadcrumb items={[{ label: "عن الكاتب" }]} />
       <header className="mb-12 flex flex-col items-center text-center">
         <div className="relative mb-6 h-32 w-32 overflow-hidden rounded-full shadow-lg">
           <Image
@@ -34,6 +37,7 @@ export default async function AboutPage() {
           {author.name}
         </h1>
         <p className="mt-3 text-lg text-muted">{author.title}</p>
+        <SocialLinks className="mt-5 flex flex-wrap justify-center gap-3" />
       </header>
 
       <article className="space-y-6 text-lg leading-loose text-foreground">

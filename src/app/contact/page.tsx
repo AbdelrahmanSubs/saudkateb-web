@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { getSocialLinks } from "@/lib/data/social-links";
 import ContactForm from "@/components/ContactForm";
+import Breadcrumb from "@/components/Breadcrumb";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -61,6 +62,7 @@ export default async function ContactPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-6 py-16">
+      <Breadcrumb items={[{ label: "تواصل معي" }]} />
       <header className="mb-14 max-w-2xl">
         <p className="text-sm tracking-wide text-accent">تواصل معي</p>
         <h1 className="mt-3 font-serif-heading text-4xl md:text-5xl">
@@ -85,12 +87,21 @@ export default async function ContactPage() {
                     rel="noopener noreferrer"
                     aria-label={PLATFORM_LABELS[link.platform] ?? link.platform}
                     title={PLATFORM_LABELS[link.platform] ?? link.platform}
-                    className="flex h-11 w-11 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-accent hover:bg-accent hover:text-white"
+                    className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border border-border text-foreground transition-colors hover:border-accent hover:bg-accent hover:text-white"
                   >
-                    {PLATFORM_ICONS[link.platform] ?? (
-                      <span className="text-xs">
-                        {link.platform.charAt(0).toUpperCase()}
-                      </span>
+                    {link.iconUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={link.iconUrl}
+                        alt=""
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      PLATFORM_ICONS[link.platform] ?? (
+                        <span className="text-xs">
+                          {link.platform.charAt(0).toUpperCase()}
+                        </span>
+                      )
                     )}
                   </a>
                 ))}

@@ -1,6 +1,8 @@
 import { getAllPosts } from "@/lib/data/posts";
 import { getCategories } from "@/lib/data/categories";
 import BlogGrid from "@/components/BlogGrid";
+import Breadcrumb from "@/components/Breadcrumb";
+import SocialLinks from "@/components/SocialLinks";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -23,15 +25,17 @@ export default async function BlogPage({
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-16">
+      <Breadcrumb items={[{ label: "المدونة" }]} />
       <header className="mb-14 max-w-2xl">
         <p className="text-sm tracking-wide text-accent">المدونة</p>
         <h1 className="mt-3 font-serif-heading text-4xl md:text-5xl">
-          مقالات وتأملات
+          مقالات
         </h1>
         <p className="mt-4 text-lg text-muted">
-          كتابات في الدبلوماسية العامة والشأن الوطني والثقافي والإعلامي، من
-          زاوية &quot;فوق الخط&quot;.
+          مقالات وتحليلات في الدبلوماسية العامة والقوة الناعمة، والإعلام، و
+          &quot;فوق الخط&quot;، والشأن الوطني.
         </p>
+        <SocialLinks className="mt-6 flex flex-wrap gap-3" />
       </header>
 
       <BlogGrid posts={posts} categories={categories} initialCategory={category} />

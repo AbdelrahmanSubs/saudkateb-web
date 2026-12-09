@@ -1,5 +1,6 @@
 import { requireAdmin } from "@/lib/auth";
 import { apiGetAuthed } from "@/lib/api-client";
+import ImageUploadField from "@/components/admin/ImageUploadField";
 import {
   createSocialLink,
   updateSocialLink,
@@ -12,6 +13,7 @@ type AdminSocialLink = {
   id: number;
   platform: string;
   url: string;
+  iconUrl: string | null;
   displayOrder: number;
   isPlaceholder: boolean;
 };
@@ -59,6 +61,13 @@ export default async function AdminSocialLinksPage() {
               defaultValue={link.displayOrder}
               className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-accent sm:w-20"
             />
+            <div className="w-full sm:w-56">
+              <ImageUploadField
+                name="iconUrl"
+                label="أيقونة مخصصة"
+                defaultValue={link.iconUrl}
+              />
+            </div>
             {link.isPlaceholder && (
               <span className="whitespace-nowrap text-xs text-muted">
                 تجريبي
@@ -93,7 +102,7 @@ export default async function AdminSocialLinksPage() {
         <h2 className="mb-4 font-serif-heading text-lg">إضافة رابط جديد</h2>
         <form
           action={createSocialLink}
-          className="flex flex-col gap-3 sm:flex-row"
+          className="flex flex-col gap-3 sm:flex-row sm:items-start"
         >
           <input
             name="platform"
@@ -109,9 +118,12 @@ export default async function AdminSocialLinksPage() {
             required
             className="w-full flex-1 rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-accent"
           />
+          <div className="w-full sm:w-56">
+            <ImageUploadField name="iconUrl" label="أيقونة مخصصة" />
+          </div>
           <button
             type="submit"
-            className="rounded-full bg-accent px-5 py-2 text-sm text-white hover:bg-accent-dark"
+            className="rounded-full bg-accent px-5 py-2 text-sm text-white hover:bg-accent-dark sm:mt-0"
           >
             إضافة
           </button>

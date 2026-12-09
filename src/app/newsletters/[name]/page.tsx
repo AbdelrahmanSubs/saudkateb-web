@@ -1,9 +1,9 @@
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getNewsletters } from "@/lib/data/newsletters";
 import { getPostsByNewsletterName } from "@/lib/data/posts";
 import NewsletterPostsGrid from "@/components/NewsletterPostsGrid";
+import Breadcrumb from "@/components/Breadcrumb";
 import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateStaticParams() {
@@ -49,17 +49,12 @@ export default async function NewsletterPage({
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-16">
-      <nav className="mb-8 text-sm text-muted">
-        <Link href="/" className="hover:text-accent">
-          الرئيسية
-        </Link>
-        <span className="mx-2">/</span>
-        <Link href="/newsletters" className="hover:text-accent">
-          النشرات
-        </Link>
-        <span className="mx-2">/</span>
-        <span className="text-foreground">{newsletter.name}</span>
-      </nav>
+      <Breadcrumb
+        items={[
+          { label: "الصحف", href: "/newsletters" },
+          { label: newsletter.name },
+        ]}
+      />
 
       <header className="mb-14 flex items-center gap-4">
         <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-surface">

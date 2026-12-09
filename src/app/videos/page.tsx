@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { getAuthorProfile } from "@/lib/data/author";
 import { getVideos } from "@/lib/data/videos";
+import Breadcrumb from "@/components/Breadcrumb";
+import SocialLinks from "@/components/SocialLinks";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -18,6 +20,7 @@ export default async function VideosPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-16">
+      <Breadcrumb items={[{ label: "الفيديوهات" }]} />
       <header className="mb-14 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
         <div className="max-w-2xl">
           <p className="text-sm tracking-wide text-accent">الفيديوهات</p>
@@ -27,6 +30,7 @@ export default async function VideosPage() {
           <p className="mt-4 text-lg text-muted">
             حوارات وقراءات ولقطات من خلف الكواليس من رحلة الكتابة والإعلام.
           </p>
+          <SocialLinks className="mt-6 flex flex-wrap gap-3" />
         </div>
 
         <a

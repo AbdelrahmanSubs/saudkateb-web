@@ -14,9 +14,13 @@ export async function createSocialLink(formData: FormData): Promise<void> {
   const url = readField(formData, "url");
   if (!platform || !url) return;
 
-  await apiPost("/api/admin/social-links", { platform, url }, token).catch(
-    () => {},
-  );
+  const iconUrl = readField(formData, "iconUrl");
+
+  await apiPost(
+    "/api/admin/social-links",
+    { platform, url, iconUrl },
+    token,
+  ).catch(() => {});
 
   revalidatePath("/admin/social-links");
   revalidatePath("/");
@@ -33,6 +37,7 @@ export async function updateSocialLink(formData: FormData): Promise<void> {
     {
       platform: readField(formData, "platform"),
       url: readField(formData, "url"),
+      iconUrl: readField(formData, "iconUrl"),
       displayOrder: readField(formData, "displayOrder"),
     },
     token,

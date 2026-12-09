@@ -46,28 +46,17 @@ export default async function BlogSidebar({ currentSlug }: BlogSidebarProps) {
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="group flex items-center gap-3"
+              className="group block border-b border-border pb-4 last:border-0 last:pb-0"
             >
-              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg">
-                <Image
-                  src={post.cover}
-                  alt={post.title}
-                  fill
-                  sizes="64px"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-              <div>
-                <h4 className="text-sm leading-snug group-hover:text-accent">
-                  {post.title}
-                </h4>
-                <time className="text-xs text-muted">
-                  {new Date(post.date).toLocaleDateString(
-                    "ar-SA-u-ca-gregory",
-                    { year: "numeric", month: "short", day: "numeric" },
-                  )}
-                </time>
-              </div>
+              <h4 className="text-sm leading-snug group-hover:text-accent">
+                {post.title}
+              </h4>
+              <time className="mt-1 block text-xs text-muted">
+                {new Date(post.date).toLocaleDateString(
+                  "ar-SA-u-ca-gregory",
+                  { year: "numeric", month: "short", day: "numeric" },
+                )}
+              </time>
             </Link>
           ))}
         </div>

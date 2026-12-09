@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAuthorProfile } from "@/lib/data/author";
 import { getBooks, getBookBySlug } from "@/lib/data/books";
+import Breadcrumb from "@/components/Breadcrumb";
 import { buildPageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site-config";
 
@@ -72,19 +73,6 @@ export default async function BookPage({
         inLanguage: "ar",
         url: bookUrl,
       },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "الرئيسية", item: SITE_URL },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "المدونة",
-            item: `${SITE_URL}/blog`,
-          },
-          { "@type": "ListItem", position: 3, name: book.title, item: bookUrl },
-        ],
-      },
     ],
   };
 
@@ -95,17 +83,9 @@ export default async function BookPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <nav className="mb-8 text-sm text-muted">
-        <Link href="/" className="hover:text-accent">
-          الرئيسية
-        </Link>
-        <span className="mx-2">/</span>
-        <Link href="/blog" className="hover:text-accent">
-          المدونة
-        </Link>
-        <span className="mx-2">/</span>
-        <span className="text-foreground">{book.title}</span>
-      </nav>
+      <Breadcrumb
+        items={[{ label: "المؤلفات", href: "/books" }, { label: book.title }]}
+      />
 
       <div className="grid gap-12 md:grid-cols-[1fr_1.3fr]">
         <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-border shadow-lg">

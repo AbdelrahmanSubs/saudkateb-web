@@ -2,10 +2,38 @@
 
 import { revalidatePath } from "next/cache";
 import { requireAdminAction } from "@/lib/auth";
-import { apiPut, apiDelete, apiPost } from "@/lib/api-client";
+import { redirect } from "next/navigation";
+import { apiPut, apiDelete, apiPost, ApiError } from "@/lib/api-client";
 
 function readField(formData: FormData, name: string): string {
   return String(formData.get(name) ?? "").trim();
+}
+
+export async function createVideo(
+  _prevState: { error?: string } | undefined,
+  formData: FormData,
+): Promise<{ error?: string }> {
+  const token = await requireAdminAction();
+
+  try {
+    await apiPost(
+      "/api/admin/videos",
+      {
+        title: readField(formData, "title"),
+        thumbnailUrl: readField(formData, "thumbnailUrl"),
+        publishedAt: readField(formData, "publishedAt"),
+        youtubeUrl: readField(formData, "youtubeUrl"),
+      },
+      token,
+    );
+  } catch (e) {
+    return { error: e instanceof ApiError ? e.message : "حدث خطأ غير متوقع" };
+  }
+
+  revalidatePath("/admin/videos");
+  revalidatePath("/videos");
+  revalidatePath("/");
+  redirect("/admin/videos");
 }
 
 export async function updateVideo(formData: FormData): Promise<void> {

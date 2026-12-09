@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { apiGetAuthed } from "@/lib/api-client";
 import { updateVideo, deleteVideo } from "@/lib/actions/videos";
@@ -34,7 +35,15 @@ export default async function AdminVideosPage() {
           <h1 className="font-serif-heading text-3xl">الفيديوهات</h1>
           <p className="mt-1 text-sm text-muted">{videos.length} فيديو</p>
         </div>
-        <SyncYoutubeButton />
+        <div className="flex items-center gap-3">
+          <Link
+            href="/admin/videos/new"
+            className="rounded-full border border-border px-4 py-2 text-xs hover:border-accent hover:text-accent"
+          >
+            إضافة فيديو
+          </Link>
+          <SyncYoutubeButton />
+        </div>
       </div>
 
       {hasPlaceholders && (

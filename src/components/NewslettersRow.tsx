@@ -14,7 +14,7 @@ export default async function NewslettersRow() {
       <div className="mx-auto max-w-6xl px-6 py-20">
         <div className="mb-10">
           <p className="text-sm tracking-wide text-accent">ننشر مقالاتنا في</p>
-          <h2 className="font-serif-heading text-3xl">الصحف والنشرات الشريكة</h2>
+          <h2 className="font-serif-heading text-3xl">الصحف والنشرات</h2>
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2">
