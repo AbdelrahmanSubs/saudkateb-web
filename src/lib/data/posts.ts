@@ -1,4 +1,5 @@
 import { apiGet } from "@/lib/api-client";
+import { resolveMediaUrl } from "@/lib/media";
 
 export type PostDTO = {
   slug: string;
@@ -15,11 +16,15 @@ export type PostDTO = {
 
 export type PostListItemDTO = Omit<PostDTO, "content">;
 
+function resolvePostCover<T extends { cover: string }>(post: T): T {
+  return { ...post, cover: resolveMediaUrl(post.cover) || post.cover };
+}
+
 export async function getAllPosts(): Promise<PostListItemDTO[]> {
   const { posts } = await apiGet<{ posts: PostListItemDTO[] }>(
     "/api/posts?pageSize=500",
   );
-  return posts;
+  return posts.map(resolvePostCover);
 }
 
 export async function getFeaturedPosts(
@@ -28,12 +33,13 @@ export async function getFeaturedPosts(
   const { posts } = await apiGet<{ posts: PostListItemDTO[] }>(
     `/api/posts/featured?limit=${limit}`,
   );
-  return posts;
+  return posts.map(resolvePostCover);
 }
 
 export async function getPostBySlug(slug: string): Promise<PostDTO | null> {
   try {
-    return await apiGet<PostDTO>(`/api/posts/${encodeURIComponent(slug)}`);
+    const post = await apiGet<PostDTO>(`/api/posts/${encodeURIComponent(slug)}`);
+    return resolvePostCover(post);
   } catch {
     return null;
   }
@@ -47,7 +53,7 @@ export async function getPostsByNewsletterName(
   const { posts } = await apiGet<{ posts: PostListItemDTO[] }>(
     `/api/posts/by-newsletter/${encodeURIComponent(name)}${query}`,
   );
-  return posts;
+  return posts.map(resolvePostCover);
 }
 
 export async function countPostsByNewsletterName(
@@ -68,7 +74,7 @@ export async function getLatestPosts(
   const { posts } = await apiGet<{ posts: PostListItemDTO[] }>(
     `/api/posts/latest?${params.toString()}`,
   );
-  return posts;
+  return posts.map(resolvePostCover);
 }
 
 export async function getRelatedPosts(
@@ -85,7 +91,7 @@ export async function getRelatedPosts(
   const { posts } = await apiGet<{ posts: PostListItemDTO[] }>(
     `/api/posts/related?${params.toString()}`,
   );
-  return posts;
+  return posts.map(resolvePostCover);
 }
 
 export async function queryPosts(params: {
@@ -100,7 +106,13 @@ export async function queryPosts(params: {
   if (params.page) search.set("page", String(params.page));
   if (params.pageSize) search.set("pageSize", String(params.pageSize));
 
-  return apiGet(`/api/posts?${search.toString()}`);
+  const result = await apiGet<{
+    posts: PostListItemDTO[];
+    total: number;
+    page: number;
+    pageSize: number;
+  }>(`/api/posts?${search.toString()}`);
+  return { ...result, posts: result.posts.map(resolvePostCover) };
 }
 
 export async function getAllPostSlugs(): Promise<string[]> {
