@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { AuthorProfile } from "@/lib/data/author";
-import SocialLinksList from "@/components/SocialLinksList";
+import SocialLinks from "@/components/SocialLinks";
 
 export default async function Footer({ author }: { author: AuthorProfile }) {
   return (
@@ -11,7 +11,7 @@ export default async function Footer({ author }: { author: AuthorProfile }) {
           <p className="mt-1 max-w-sm text-sm text-muted">{author.title}</p>
         </div>
 
-        <div className="flex flex-wrap gap-6 text-sm">
+        <div className="flex flex-wrap items-center gap-6 text-sm">
           <Link href="/blog" className="text-muted hover:text-accent">
             المدونة
           </Link>
@@ -21,12 +21,23 @@ export default async function Footer({ author }: { author: AuthorProfile }) {
           <Link href="/contact" className="text-muted hover:text-accent">
             تواصل معي
           </Link>
-          <SocialLinksList className="text-muted hover:text-accent" />
+          <SocialLinks />
         </div>
       </div>
 
       <div className="border-t border-border px-6 py-6 text-center text-xs text-muted">
-        © 2026 {author.name}. جميع الحقوق محفوظة.
+        <p>© 2026 {author.name}. جميع الحقوق محفوظة.</p>
+        <p className="mt-1">
+          تصميم وتطوير{" "}
+          <a
+            href="https://substq.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-muted underline underline-offset-2 hover:text-accent"
+          >
+            SubsTQ
+          </a>
+        </p>
       </div>
     </footer>
   );
