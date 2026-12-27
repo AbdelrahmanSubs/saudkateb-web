@@ -31,6 +31,9 @@ export default async function BlogPage({
         <h1 className="mt-3 font-serif-heading text-4xl md:text-5xl">
           مقالات
         </h1>
+        <p className="mt-2 text-sm font-medium text-accent">
+          &quot;في الدبلوماسية والإعلام.. وما بينهما من فكر وتأثير&quot;
+        </p>
         <p className="mt-4 text-lg text-muted">
           مقالات وتحليلات في الدبلوماسية العامة والقوة الناعمة، والإعلام، و
           &quot;فوق الخط&quot;، والشأن الوطني.

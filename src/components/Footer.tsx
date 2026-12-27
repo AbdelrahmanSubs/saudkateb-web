@@ -9,6 +9,9 @@ export default async function Footer({ author }: { author: AuthorProfile }) {
         <div>
           <p className="font-serif-heading text-lg">{author.name}</p>
           <p className="mt-1 max-w-sm text-sm text-muted">{author.title}</p>
+          <p className="mt-2 max-w-sm text-xs text-muted">
+            &quot;في الدبلوماسية والإعلام.. وما بينهما من فكر وتأثير&quot;
+          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-6 text-sm">
