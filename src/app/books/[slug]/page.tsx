@@ -153,7 +153,7 @@ export default async function BookPage({
                   rel="noopener noreferrer"
                   className="rounded-full bg-accent px-8 py-3 text-sm text-white transition-colors hover:bg-accent-dark"
                 >
-                  اشترِ الآن
+                  اقرأ الآن
                 </a>
               </>
             ) : (
