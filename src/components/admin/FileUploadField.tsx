@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, useTransition } from "react";
-import { uploadPdf } from "@/lib/actions/uploads";
+import { getDirectUploadCredentials } from "@/lib/actions/uploads";
 import { resolveMediaUrl } from "@/lib/media";
 
 export default function FileUploadField({
@@ -23,15 +23,33 @@ export default function FileUploadField({
     if (!file) return;
     setError(null);
 
-    const formData = new FormData();
-    formData.append("file", file);
+    if (file.type !== "application/pdf") {
+      setError("الملف المختار ليس بصيغة PDF");
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      return;
+    }
 
     startTransition(async () => {
-      const result = await uploadPdf(formData);
-      if (result.error) {
-        setError(result.error);
-      } else if (result.url) {
-        setUrl(result.url);
+      try {
+        const { token, uploadUrl } = await getDirectUploadCredentials();
+
+        const formData = new FormData();
+        formData.append("file", file);
+
+        const res = await fetch(uploadUrl, {
+          method: "POST",
+          headers: { Authorization: `Bearer ${token}` },
+          body: formData,
+        });
+        const body = await res.json().catch(() => ({}));
+
+        if (!res.ok) {
+          setError(body?.error ?? "فشل رفع الملف");
+        } else if (body.url) {
+          setUrl(body.url);
+        }
+      } catch {
+        setError("تعذر الاتصال بالخادم. تأكد من أن الخادم يعمل وحاول مرة أخرى.");
       }
       if (fileInputRef.current) fileInputRef.current.value = "";
     });
