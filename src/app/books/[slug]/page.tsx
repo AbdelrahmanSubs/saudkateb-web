@@ -131,18 +131,31 @@ export default async function BookPage({
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-6">
-            <span className="font-serif-heading text-2xl text-accent">
-              {book.price ?? "السعر قريباً"}
-            </span>
-            {book.buyUrlIsReal && book.buyUrl ? (
+            {book.pdfUrl ? (
               <a
-                href={book.buyUrl}
+                href={book.pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="rounded-full bg-accent px-8 py-3 text-sm text-white transition-colors hover:bg-accent-dark"
               >
-                اشترِ الآن
+                تحميل الكتاب (PDF)
               </a>
+            ) : book.buyUrlIsReal && book.buyUrl ? (
+              <>
+                {book.price && (
+                  <span className="font-serif-heading text-2xl text-accent">
+                    {book.price.trim() === "0" ? "مجاني" : book.price}
+                  </span>
+                )}
+                <a
+                  href={book.buyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full bg-accent px-8 py-3 text-sm text-white transition-colors hover:bg-accent-dark"
+                >
+                  اشترِ الآن
+                </a>
+              </>
             ) : (
               <span className="rounded-full border border-border px-8 py-3 text-sm text-muted">
                 سيتوفر قريباً

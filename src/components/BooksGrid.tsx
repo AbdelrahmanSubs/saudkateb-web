@@ -6,7 +6,16 @@ import { useMemo, useState } from "react";
 import type { BookDTO } from "@/lib/data/books";
 
 type SortOption = "newest" | "oldest" | "title-asc";
-type Availability = "all" | "available" | "soon";
+type Availability = "all" | "available" | "soon" | "pdf";
+
+function bookAvailabilityBadge(book: BookDTO): string {
+  if (book.pdfUrl) return "PDF مجاني";
+  if (book.buyUrlIsReal && book.buyUrl) {
+    if (!book.price) return "";
+    return book.price.trim() === "0" ? "مجاني" : book.price;
+  }
+  return "سيتوفر قريباً";
+}
 
 export default function BooksGrid({ books }: { books: BookDTO[] }) {
   const [query, setQuery] = useState("");
@@ -16,8 +25,14 @@ export default function BooksGrid({ books }: { books: BookDTO[] }) {
   const filteredBooks = useMemo(() => {
     const q = query.trim().toLowerCase();
     const result = books.filter((book) => {
-      if (availability === "available" && !book.buyUrlIsReal) return false;
-      if (availability === "soon" && book.buyUrlIsReal) return false;
+      if (availability === "available" && !(book.buyUrlIsReal && !book.pdfUrl))
+        return false;
+      if (availability === "pdf" && !book.pdfUrl) return false;
+      if (
+        availability === "soon" &&
+        (book.buyUrlIsReal || book.pdfUrl)
+      )
+        return false;
       if (
         q &&
         !book.title.toLowerCase().includes(q) &&
@@ -61,6 +76,7 @@ export default function BooksGrid({ books }: { books: BookDTO[] }) {
           >
             <option value="all">الكل</option>
             <option value="available">متوفر للشراء</option>
+            <option value="pdf">PDF مجاني</option>
             <option value="soon">قريباً</option>
           </select>
         </div>
@@ -119,7 +135,7 @@ export default function BooksGrid({ books }: { books: BookDTO[] }) {
               </p>
               <div className="mt-4 flex items-center justify-between">
                 <span className="text-sm text-accent">
-                  {book.price ?? "السعر قريباً"}
+                  {bookAvailabilityBadge(book)}
                 </span>
                 <span className="text-sm text-muted group-hover:text-accent">
                   عرض الكتاب ←

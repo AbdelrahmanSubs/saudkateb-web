@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { createBook, updateBook } from "@/lib/actions/books";
 import ImageUploadField from "@/components/admin/ImageUploadField";
+import FileUploadField from "@/components/admin/FileUploadField";
 
 export type AdminBookRecord = {
   id: number;
@@ -11,6 +12,7 @@ export type AdminBookRecord = {
   description: string;
   longDescription: unknown;
   cover: string | null;
+  pdfUrl: string | null;
   publishYear: string | null;
   publisher: string | null;
   pages: number | null;
@@ -106,6 +108,12 @@ export default function BookForm({ book }: BookFormProps) {
         defaultValue={book?.cover}
       />
 
+      <FileUploadField
+        name="pdfUrl"
+        label="ملف الكتاب (PDF) — ارفعه فقط إذا كان الكتاب متاحاً للتحميل مجاناً"
+        defaultValue={book?.pdfUrl}
+      />
+
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
           <label className={labelClass} htmlFor="publishYear">
@@ -157,7 +165,9 @@ export default function BookForm({ book }: BookFormProps) {
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
           <label className={labelClass} htmlFor="price">
-            السعر (اتركه فارغاً لعرض &quot;السعر قريباً&quot;)
+            السعر — يُعرض فقط مع رابط شراء خارجي. اتركه فارغاً لعدم عرض سعر،
+            أو اكتب &quot;0&quot; لعرض &quot;مجاني&quot;. يُتجاهل تماماً إذا رفعت
+            ملف PDF.
           </label>
           <input
             id="price"
@@ -185,7 +195,8 @@ export default function BookForm({ book }: BookFormProps) {
       <div>
         <label className={labelClass} htmlFor="buyUrl">
           رابط الشراء (رابط دار النشر) — اتركه فارغاً لعرض زر &quot;سيتوفر
-          قريباً&quot; بدلاً من رابط الشراء
+          قريباً&quot; بدلاً من رابط الشراء. يُتجاهل إذا رفعت ملف PDF، إذ
+          يظهر عندها زر تحميل الكتاب بدلاً من رابط الشراء.
         </label>
         <input
           id="buyUrl"

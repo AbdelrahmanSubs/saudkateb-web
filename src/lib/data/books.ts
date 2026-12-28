@@ -7,6 +7,7 @@ export type BookDTO = {
   description: string;
   longDescription: string[];
   cover: string | null;
+  pdfUrl: string | null;
   publishYear: string | null;
   publisher: string | null;
   pages: number | null;
@@ -16,15 +17,23 @@ export type BookDTO = {
   buyUrlIsReal: boolean;
 };
 
+function resolveBookMedia(book: BookDTO): BookDTO {
+  return {
+    ...book,
+    cover: book.cover ? resolveMediaUrl(book.cover) : null,
+    pdfUrl: book.pdfUrl ? resolveMediaUrl(book.pdfUrl) : null,
+  };
+}
+
 export async function getBooks(): Promise<BookDTO[]> {
   const { books } = await apiGet<{ books: BookDTO[] }>("/api/books");
-  return books.map((b) => ({ ...b, cover: b.cover ? resolveMediaUrl(b.cover) : null }));
+  return books.map(resolveBookMedia);
 }
 
 export async function getBookBySlug(slug: string): Promise<BookDTO | null> {
   try {
     const book = await apiGet<BookDTO>(`/api/books/${encodeURIComponent(slug)}`);
-    return { ...book, cover: book.cover ? resolveMediaUrl(book.cover) : null };
+    return resolveBookMedia(book);
   } catch {
     return null;
   }

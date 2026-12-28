@@ -16,6 +16,7 @@ function bookPayload(formData: FormData) {
     description: readField(formData, "description"),
     longDescription: readField(formData, "longDescription"),
     cover: readField(formData, "cover"),
+    pdfUrl: readField(formData, "pdfUrl"),
     publishYear: readField(formData, "publishYear"),
     publisher: readField(formData, "publisher"),
     pages: readField(formData, "pages") || null,
